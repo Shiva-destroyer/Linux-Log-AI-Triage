@@ -1,0 +1,13 @@
+# Python Environments
+venv/
+__pycache__/
+*.py[cod]
+
+# Local Database & Raw Telemetry Logs
+data/*.log
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# Generated Threat Reports (Keep the template, ignore the output)
+reports/*_SOC_Report.md

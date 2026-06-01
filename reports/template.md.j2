@@ -1,0 +1,30 @@
+# 🛡️ SOC Nexus Daily Threat Report
+**Date:** {{ date }}
+
+## 📊 Executive Summary
+- **Total Alerts Ingested:** {{ total_alerts }}
+- **CRITICAL Alerts Escaped:** {{ critical_alerts_count }}
+
+---
+
+## 🔥 Top Triggered Signatures
+| Count | Detection Rule Name |
+|-------|---------------------|
+{% for rule in top_rules -%}
+| **{{ rule.count }}** | {{ rule.rule_name }} |
+{% else -%}
+| 0 | No alerts triggered today. |
+{% endfor %}
+
+---
+
+## 🚨 Critical Incident Triage (Last 5)
+{% for alert in recent_criticals %}
+### [{{ alert.timestamp }}] {{ alert.rule_name }} ({{ alert.mitre_technique }})
+> **AI SOC Assessment:** {{ alert.ai_assessment }}
+{% else %}
+*No critical incidents recorded today. Good job protecting the network!*
+{% endfor %}
+
+---
+*Report generated automatically by the AI-Powered Linux Log Triage Engine.*

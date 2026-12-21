@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Framework: MITRE ATT&CK](https://img.shields.io/badge/Framework-MITRE%20ATT%26CK-red.svg)](https://attack.mitre.org/)
 
-An enterprise-grade, multi-threaded Linux log triage engine and SOC L1 assistant powered entirely by local Large Language Models (LLMs). 
+A multi-threaded Linux log triage engine and SOC L1 assistant powered entirely by local Large Language Models (LLMs). 
 
 ## 📖 Overview & Philosophy
 
@@ -18,7 +18,7 @@ Initially, I set out to prove that a local LLM could analyze Linux `auth.log` fi
 
 This repository represents the engineered solution. 
 
-Instead of a simple script, I architected a non-blocking, multi-threaded pipeline. It uses a decoupled YAML rule engine to filter noise, a SQLite database with Write-Ahead Logging (WAL) for thread-safe state management, and a Regex-normalized inference cache to protect the CPU during Advanced Persistent Threat (APT) bursts. It bridges the gap between traditional Regex-based SIEM ingestion and next-generation AI triage—without sending a single byte of sensitive log data to the cloud.
+Instead of a simple script, I architected a non-blocking, multi-threaded pipeline. It uses a decoupled YAML rule engine to filter noise, a SQLite database with Write-Ahead Logging (WAL) for thread-safe state management, and a Regex-normalized inference cache to protect the CPU during bursts of repeated attacks. It bridges the gap between traditional Regex-based SIEM ingestion and local AI triage—without sending a single byte of sensitive log data to the cloud.
 
 ## 🚀 Architecture & Features
 
@@ -60,7 +60,7 @@ pip install -r requirements.txt
 ```
 
 **2. Start the APT Simulation**
-Open a terminal and launch the log generator. This script simulates an Advanced Persistent Threat, generating realistic `CRON` noise and periodic targeted attacks into a dummy log file.
+Open a terminal and launch the log generator. This script generates realistic `CRON` noise and periodic targeted attacks into a dummy log file.
 
 ```bash
 python src/log_generator.py

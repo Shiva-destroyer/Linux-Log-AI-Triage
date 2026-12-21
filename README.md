@@ -12,7 +12,7 @@ A multi-threaded Linux log triage engine and SOC L1 assistant powered entirely b
 
 ## 📖 Overview & Philosophy
 
-As a cybersecurity student transitioning from foundational network engineering into active threat detection, I wanted to move beyond theoretical concepts and build a functional, privacy-first detection pipeline. 
+I wanted to move beyond theory and build a working, privacy-first detection pipeline. 
 
 Initially, I set out to prove that a local LLM could analyze Linux `auth.log` files. However, building the Minimum Viable Product (MVP) exposed a critical reality of Security Operations Centers (SOCs): **data ingestion operates at the speed of RAM, while local AI inference operates at the speed of the CPU.** Feeding raw, unfiltered telemetry directly into an LLM immediately resulted in thread locks, API timeouts, and massive queue backlogs.
 
